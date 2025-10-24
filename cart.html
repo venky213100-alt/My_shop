@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+</head>
+<body>
+    <!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+</head>
+<body>
+    <h1>🛒 Your Cart</h1>
+    <a href="{{ url_for('index') }}">Back to Shop</a>
+    <hr>
+    {% if cart %}
+        {% for item in cart %}
+            <div>
+                <b>{{ item['name'] }}</b> - ₹{{ item['price'] }}
+                <a href="{{ url_for('remove', id=item['id']) }}">❌ Remove</a>
+            </div>
+            <hr>
+        {% endfor %}
+        <h3>Total: ₹{{ total }}</h3>
+        <h4>Items in Cart: {{ count }}</h4>
+    {% else %}
+        <p>Cart is empty </p>
+    {% endif %}
+</body>
+</html>
+</html>

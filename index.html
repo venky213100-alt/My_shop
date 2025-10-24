@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Online Shop</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+    <h1> Welcome to Our Online Shop</h1>
+    <a href="{{ url_for('cart') }}" class="btn">My Cart ({{ session['cart']|length if 'cart' in session else 0 }})</a>
+    <div class="container">
+
+        {% for item in products %}
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/' + item[3]) }}" width="20%"><br>
+            <b>{{ item[1] }}</b><br>
+            ₹{{ item[2] }}<br>
+
+                <a href="{{ url_for('add_to_cart', id=item[0]) }}" class="btn">Add to Cart</a>
+        </div>
+
+    {% endfor %}
+    </div>
+</body>
+</html>
